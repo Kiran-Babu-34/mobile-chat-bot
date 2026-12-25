@@ -1,44 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="_Tokrb3HT4OHrZlTRx7etchUKZ9jomLNgLqblBLNpvU" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobile Chat Bot — Build Your AI Chatbot</title>
+  <title>Mobile Chat Bot — AI Chatbot Builder</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; background: #f0f2f5; margin: 0; }
-    h1 { color: #111; text-align: center; margin-bottom: 20px; }
-    .container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1000px; margin: 0 auto; }
-    .panel { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); flex: 1; min-width: 300px; }
-    textarea { width: 100%; height: 240px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
-    #chat-messages { height: 240px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
-    .input-row { display: flex; gap: 8px; }
-    input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
-    button { background: #0066ff; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-    .clear-btn { background: #666; margin-top: 10px; }
+    body { font-family: system-ui, sans-serif; padding: 20px; background: #eef1f5; margin: 0; }
+    h1 { text-align: center; color: #1a1a1a; }
+    .wrap { display: flex; flex-wrap: wrap; gap: 20px; max-width: 960px; margin: 0 auto; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); flex: 1; min-width: 280px; }
+    textarea { width: 100%; height: 220px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    #log { height: 220px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px; margin-bottom: 10px; background: #fafafa; }
+    .bar { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { background: #0055ff; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .reset { background: #555; margin-top: 10px; }
   </style>
 </head>
 <body>
 
-  <h1>📱 Mobile Chat Bot — AI Chatbot Builder</h1>
+  <h1>Mobile Chat Bot</h1>
 
-  <div class="container">
-    <div class="panel">
-      <h2>1. Train Mobile Chat Bot</h2>
-      <p>Paste any business info below—your bot learns it instantly:</p>
+  <div class="wrap">
+    <div class="card">
+      <h2>1. Train Your Bot</h2>
+      <p>Enter your business details below:</p>
       <textarea id="knowledge">Company Name: Apex Web Studio
 Services: Website Design ($299), E-commerce Stores ($599), SEO Setup ($149)
 Working Hours: Monday to Friday, 9:00 AM to 6:00 PM IST
 Contact Email: hello@apexwebstudio.com</textarea>
-      <button class="clear-btn" onclick="clearChat()">Reset Chat Memory</button>
+      <button class="reset" onclick="resetChat()">Reset Chat</button>
     </div>
 
-    <div class="panel">
-      <h2>2. Live Bot Preview</h2>
-      <p>Test your chatbot here just like on a mobile or desktop site:</p>
-      <div id="chat-messages"></div>
-      <div class="input-row">
-        <input type="text" id="user-input" placeholder="Ask Mobile Chat Bot..." onkeypress="if(event.key==='Enter') sendMessage()" />
-        <button onclick="sendMessage()">Send</button>
+    <div class="card">
+      <h2>2. Test Your Bot</h2>
+      <p>Chat with your bot live:</p>
+      <div id="log"></div>
+      <div class="bar">
+        <input type="text" id="msg" placeholder="Type a message..." onkeypress="if(event.key==='Enter') askBot()" />
+        <button onclick="askBot()">Send</button>
       </div>
     </div>
   </div>
@@ -46,19 +47,19 @@ Contact Email: hello@apexwebstudio.com</textarea>
   <script>
     let chatHistory = "";
 
-    function clearChat() {
+    function resetChat() {
       chatHistory = "";
-      document.getElementById("chat-messages").innerHTML = "";
+      document.getElementById("log").innerHTML = "";
     }
 
-    async function sendMessage() {
-      const input = document.getElementById("user-input");
-      const messages = document.getElementById("chat-messages");
+    async function askBot() {
+      const input = document.getElementById("msg");
+      const log = document.getElementById("log");
       const knowledge = document.getElementById("knowledge").value;
       const text = input.value.trim();
       if (!text) return;
 
-      messages.innerHTML += `<p><b>You:</b> ${text}</p>`;
+      log.innerHTML += `<p><b>You:</b> ${text}</p>`;
       input.value = "";
 
       const res = await fetch("/chat", {
@@ -68,11 +69,12 @@ Contact Email: hello@apexwebstudio.com</textarea>
       });
 
       const data = await res.json();
-      messages.innerHTML += `<p><b>Mobile Chat Bot:</b> ${data.reply}</p>`;
+      log.innerHTML += `<p><b>Mobile Chat Bot:</b> ${data.reply}</p>`;
       chatHistory += `User: ${text}\nBot: ${data.reply}\n`;
-      messages.scrollTop = messages.scrollHeight;
+      log.scrollTop = log.scrollHeight;
     }
   </script>
 
 </body>
 </html>
+
